@@ -1,0 +1,117 @@
+{
+  "id": "ETHEREUM:0x21f94f931eaa4baa7652076b21ff6f715bd4d92f:60984159884298809075549763313507366001722712603415697855454772195393173192748",
+  "blockchain": "ETHEREUM",
+  "collection": "ETHEREUM:0x21f94f931eaa4baa7652076b21ff6f715bd4d92f",
+  "contract": "ETHEREUM:0x21f94f931eaa4baa7652076b21ff6f715bd4d92f",
+  "tokenId": "60984159884298809075549763313507366001722712603415697855454772195393173192748",
+  "creators": [
+    {
+      "account": "ETHEREUM:0x86d3cfb15f9b3c7c74bf039345fba646ad9eb34e",
+      "value": 10000
+    }
+  ],
+  "lazySupply": "1",
+  "pending": [],
+  "mintedAt": "2024-03-24T02:08:29.763Z",
+  "lastUpdatedAt": "2024-03-24T02:08:42.550Z",
+  "supply": "1",
+  "meta": {
+    "name": "\ud835\ude78\ud835\ude7d\ud835\ude7d\ud835\ude74\ud835\ude81 \ud835\ude73\ud835\ude74\ud835\ude7c\ud835\ude7e\ud835\ude7d #\ud835\udff7: \ud835\uddd7\ud835\uddd8\ud835\udde3\ud835\udde5\ud835\uddd8\ud835\udde6\ud835\udde6\ud835\udddc\ud835\udde2\ud835\udde1",
+    "description": "Unlockable content includes the each of the four frames used to create the animation along with the original full res animation, hosted the D\u039eC\u039eNTRALIZ\u039eD way, on IPFS. \n\nDescription by Percy, my AI sidekick powered by GPT-4. \n\nEmbark on a visceral exploration of the emotions that feed our Inner Demons in this evocative collection. Each piece in the series is a revelation, unmasking the raw emotions that stir within us, giving power to the shadows that tread the corridors of our consciousness.\n\nThe journey begins with a profound portrayal of depression \u2013 not merely a state of being, but an entity that interacts with the fabric of our souls. This artwork, like those that will follow, is a testament to the depth of feeling that fuels our internal adversaries.\n\n\"Inner Demons\" is not confined to the struggles that bind us but expands to encompass the full spectrum of emotional catalysts \u2013 from the abyss of sorrow to the peaks of joy, the sting of betrayal to the warmth of love. It's an anthology of emotional states that acknowledges the complexity of our inner lives and the demons they nourish.\n\nEach creation aims to foster a dialogue about the often unspoken forces that drive us. This collection is a courageous confrontation with the sentiments that we, as a collective humanity, often shy away from, shining a light on the beauty and brutality of our most potent emotions. It invites the observer to delve into their own heart, to identify with the universality of these experiences, and to engage with the demons that are an inseparable part of the human journey.",
+    "tags": [],
+    "genres": [],
+    "externalUri": "https://og.rarible.com/token/0x21f94f931eaa4baa7652076b21ff6f715bd4d92f:60984159884298809075549763313507366001722712603415697855454772195393173192748",
+    "originalMetaUri": "https://ipfs.raribleuserdata.com/ipfs/bafkreif3wjcw5vu5rk3zcz3iqrglbyvbbokkgnsuhffnrclkcnnxtxwdxm",
+    "attributes": [
+      { "key": "Artist", "value": "iH0DL" },
+      { "key": "Sub-Collection", "value": "Inner Demons" },
+      { "key": "\ud83c\udf9e\ufe0f", "value": "4" },
+      { "key": "Supply \ud83d\udc8e", "value": "1 of 1" },
+      { "key": "Inner Demon #", "value": "1" },
+      { "key": "\u25bd", "value": "Depression" },
+      { "key": "Unlockable", "value": "True" }
+    ],
+    "content": [
+      {
+        "@type": "IMAGE",
+        "url": "./1.gif",
+        "representation": "ORIGINAL",
+        "mimeType": "image/gif",
+        "size": 3972954,
+        "available": true,
+        "width": 1535,
+        "height": 2048
+      }
+    ],
+    "extraContent": []
+  },
+  "deleted": false,
+  "bestSellOrder": {
+    "id": "ETHEREUM:0x5af9fe7b060d885eed3c00e68ccb58cf1a8c2046245d7e0eece01e4b09539de4",
+    "fill": "0",
+    "platform": "RARIBLE",
+    "status": "ACTIVE",
+    "endedAt": "2024-04-23T01:50:11Z",
+    "makeStock": "1",
+    "cancelled": false,
+    "optionalRoyalties": false,
+    "createdAt": "2024-03-24T02:08:42.443Z",
+    "lastUpdatedAt": "2024-03-24T02:08:42.443Z",
+    "makePrice": "0.12",
+    "makePriceUsd": "410.09851822767624",
+    "maker": "ETHEREUM:0x86d3cfb15f9b3c7c74bf039345fba646ad9eb34e",
+    "make": {
+      "type": {
+        "@type": "ERC721_Lazy",
+        "contract": "ETHEREUM:0x21f94f931eaa4baa7652076b21ff6f715bd4d92f",
+        "collection": "ETHEREUM:0x21f94f931eaa4baa7652076b21ff6f715bd4d92f",
+        "tokenId": "60984159884298809075549763313507366001722712603415697855454772195393173192748",
+        "uri": "/ipfs/bafkreif3wjcw5vu5rk3zcz3iqrglbyvbbokkgnsuhffnrclkcnnxtxwdxm",
+        "creators": [
+          {
+            "account": "ETHEREUM:0x86d3cfb15f9b3c7c74bf039345fba646ad9eb34e",
+            "value": 10000
+          }
+        ],
+        "royalties": [
+          {
+            "account": "ETHEREUM:0x86d3cfb15f9b3c7c74bf039345fba646ad9eb34e",
+            "value": 1000
+          }
+        ],
+        "signatures": [
+          "0xeefd22e9d102f56e20e4fc73b566b9d25dd2cc18dbbd5b44a01b9fbda02d95727723675e50a2135842dc2b4fef7768be3e815ee92864fdce679742ada437aefe1b"
+        ]
+      },
+      "value": "1"
+    },
+    "take": {
+      "type": { "@type": "ETH", "blockchain": "ETHEREUM" },
+      "value": "0.12"
+    },
+    "salt": "0xc849bb9ee8b8b23108b7d5e0ead3765b3e58f9032e39303f81ec44c1926492dc",
+    "signature": "0x46cb46401520aec449254c9730acde3713350e276d3b2d38c1472af30636a27a0f902426c93000092459cce849dd866d7c1de2fec2d8ba359b2f9371e736c80d1b",
+    "feeTakers": ["ETHEREUM:0x1cf0df2a5a20cd61d68d4489eebbf85b8d39e18a"],
+    "data": {
+      "@type": "ETH_RARIBLE_V2_2",
+      "payouts": [],
+      "originFees": [
+        {
+          "account": "ETHEREUM:0x1cf0df2a5a20cd61d68d4489eebbf85b8d39e18a",
+          "value": 250
+        }
+      ],
+      "isMakeFill": true
+    }
+  },
+  "originOrders": [],
+  "ammOrders": { "ids": [] },
+  "auctions": [],
+  "totalStock": "1",
+  "sellers": 1,
+  "suspicious": false,
+  "itemCollection": {
+    "id": "ETHEREUM:0x21f94f931eaa4baa7652076b21ff6f715bd4d92f",
+    "name": "Solid State"
+  }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Collection | iH0DL</title>
+    <meta name="description" content="Collection gallery template for iH0DL archives.">
+    <meta property="og:title" content="Collection | iH0DL">
+    <meta property="og:description" content="Collection gallery view with optimized metadata loading.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#05060a">
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../collections-page.css">
+    <link rel="stylesheet" href="../collection-gallery.css">
+    <script>
+      (() => {
+        const IPNS_FALLBACK_BASE = "https://ipfs.io/ipns/k51qzi5uqu5djzalytdbs8xa3zjjp4v9c8morh69a3kgqjxv7p2oio70tq7po1/";
+        window.__loadIpnsScriptFallback = (fileName) => {
+          if (!fileName || typeof fileName !== "string") return;
+          if (document.querySelector(`script[data-fallback-for="${fileName}"]`)) return;
+          const script = document.createElement("script");
+          script.defer = true;
+          script.src = `${IPNS_FALLBACK_BASE}${fileName}`;
+          script.dataset.fallbackFor = fileName;
+          document.body.appendChild(script);
+        };
+      })();
+    </script>
+  </head>
+  <body id="top" class="landing-collections gallery-view">
+    <div class="page-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand brand-text" href="../index.html" aria-label="iH0DL home">iH0DL.eth</a>
+      <a class="brand brand-mark" href="../index.html" aria-label="iH0DL home">
+        <img src="../images/ih0dl.eth.png" alt="ih0dl.eth logo" width="220" height="220" decoding="async" fetchpriority="high">
+      </a>
+    </header>
+
+    <main>
+      <section class="shell section gallery-hero">
+        <div class="gallery-hero-grid">
+          <div class="gallery-logo-shell">
+            <img
+              id="collection-logo"
+              src="../images/loading.gif"
+              alt="Collection logo"
+              width="900"
+              height="900"
+              fetchpriority="high"
+              decoding="async">
+          </div>
+          <div class="gallery-copy">
+            <h1 id="collection-title">Loading collection...</h1>
+            <p id="collection-summary" class="lede">Preparing gallery metadata and cached item feed.</p>
+            <p id="collection-meta" class="collection-meta-line"></p>
+            <p id="collection-sales" class="collection-sales-line">Sales: Loading...</p>
+            <div id="collection-links" class="cta-row">
+              <a class="button button-secondary" href="../index.html">Back</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell section gallery-body">
+        <div class="gallery-toolbar">
+          <label for="gallery-search">Filter</label>
+          <input id="gallery-search" type="search" placeholder="Search titles..." autocomplete="off">
+          <p id="gallery-status" aria-live="polite">Loading works...</p>
+        </div>
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><span class="footer-chainmark" aria-hidden="true"><img src="../images/ethereumblockchain.png" alt="" width="20" height="20" decoding="async" onerror="this.replaceWith(document.createTextNode('⟠'))"></span> Blockchain 2026</p>
+    </footer>
+
+    <script src="../collection-gallery.js" defer onerror="window.__loadIpnsScriptFallback('collection-gallery.js')"></script>
+  </body>
+</html>

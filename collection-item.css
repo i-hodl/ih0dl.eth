@@ -1,0 +1,253 @@
+body.nft-view main {
+  position: relative;
+}
+
+body.nft-view .shell {
+  width: min(1320px, 96vw);
+}
+
+.item-section {
+  padding-top: 0.9rem;
+}
+
+.item-status {
+  margin: 0 0 0.44rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.item-status.is-ready {
+  color: rgba(17, 245, 255, 0.92);
+}
+
+.item-status.is-error {
+  color: #ff9bb2;
+}
+
+.item-panel,
+.meta-panel,
+.meta-item {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(17, 245, 255, 0.26);
+  background:
+    linear-gradient(160deg, rgba(8, 14, 22, 0.94), rgba(17, 10, 21, 0.9));
+  box-shadow: 0 12px 32px rgba(3, 10, 18, 0.42);
+}
+
+.item-panel::before,
+.meta-panel::before,
+.meta-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(140% 110% at 0% 100%, rgba(17, 245, 255, 0.12), transparent 58%),
+    radial-gradient(120% 110% at 100% 0%, rgba(255, 46, 161, 0.14), transparent 58%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(17, 245, 255, 0.032) 0,
+      rgba(17, 245, 255, 0.032) 1px,
+      transparent 1px,
+      transparent 16px
+    );
+}
+
+.item-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr);
+  gap: 0.72rem;
+  border-radius: 0.62rem;
+  padding: 0.72rem;
+}
+
+.item-media-wrap {
+  position: relative;
+  z-index: 1;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(17, 245, 255, 0.3);
+  background: rgba(6, 10, 16, 0.93);
+  padding: 0.4rem;
+  display: grid;
+  place-items: center;
+  min-height: clamp(420px, 70vh, 860px);
+}
+
+.item-media-wrap img,
+.item-media-wrap video {
+  width: 100%;
+  max-width: none;
+  max-height: 82vh;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0.44rem;
+  border: 1px solid rgba(17, 245, 255, 0.2);
+}
+
+.item-content {
+  position: relative;
+  z-index: 1;
+}
+
+.item-content h1 {
+  margin-top: 0.08rem;
+  margin-bottom: 0.34rem;
+  font-size: clamp(1.36rem, 4.1vw, 2.46rem);
+  letter-spacing: 0.015em;
+  line-height: 1.14;
+  text-transform: none;
+  text-shadow: 0 0 20px rgba(17, 245, 255, 0.2);
+}
+
+.item-token {
+  margin: 0.18rem 0 0.32rem;
+  color: rgba(223, 242, 255, 0.72);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.item-token code {
+  color: var(--cyan);
+  background: rgba(6, 11, 17, 0.86);
+  border: 1px solid rgba(17, 245, 255, 0.32);
+  border-radius: 0.34rem;
+  padding: 0.17rem 0.3rem;
+}
+
+.item-description {
+  color: var(--muted);
+  margin: 0.28rem 0 0.72rem;
+  white-space: pre-wrap;
+  font-size: 0.92rem;
+  line-height: 1.52;
+  letter-spacing: 0.01em;
+}
+
+.item-description.is-collapsed {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--description-lines, 6);
+  overflow: hidden;
+}
+
+.description-toggle {
+  margin: -0.34rem 0 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(17, 245, 255, 0.34);
+  border-radius: 0.34rem;
+  background: rgba(6, 11, 17, 0.86);
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.64rem;
+  padding: 0.34rem 0.54rem;
+  cursor: pointer;
+}
+
+.description-toggle:hover,
+.description-toggle:focus-visible {
+  border-color: rgba(255, 46, 161, 0.48);
+  color: #dffcff;
+}
+
+.meta-panel {
+  margin-top: 0.8rem;
+  border-radius: 0.62rem;
+  padding: 0.72rem;
+}
+
+.meta-panel h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.62rem;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.item-meta-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.44rem;
+}
+
+.meta-item {
+  border-radius: 0.44rem;
+  padding: 0.5rem 0.56rem;
+}
+
+.meta-key {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--pink);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.meta-value {
+  position: relative;
+  z-index: 1;
+  margin: 0.18rem 0 0;
+  color: var(--text);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+body.nft-view .cta-row .button {
+  border-radius: 0.36rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+  padding: 0.42rem 0.62rem;
+}
+
+body.nft-view .site-footer {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 980px) {
+  .item-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .item-media-wrap {
+    min-height: min(72vh, 560px);
+  }
+
+  .item-media-wrap img,
+  .item-media-wrap video {
+    max-height: 74vh;
+  }
+}
+
+/* Clean-cut pass to match landing page geometry */
+body.nft-view .button {
+  border-radius: 0.34rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+  padding: 0.44rem 0.66rem;
+}
+
+.item-panel,
+.meta-panel,
+.meta-item,
+.item-media-wrap,
+.item-media-wrap img,
+.item-media-wrap video {
+  border-radius: 0.34rem;
+  box-shadow: 0 8px 20px rgba(3, 10, 18, 0.34);
+}
+
+.item-panel::before,
+.meta-panel::before,
+.meta-item::before {
+  opacity: 0.62;
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Foundation Router v2 Admin | iH0DL</title>
+    <meta name="description" content="MetaMask signer for Foundation mint router v2 deploy/config/grant flow.">
+    <meta name="theme-color" content="#05060a">
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="router-admin.css">
+  </head>
+  <body class="router-admin-view">
+    <div class="page-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand brand-text" href="index.html" aria-label="iH0DL home">iH0DL.eth</a>
+      <a class="brand brand-mark" href="index.html" aria-label="iH0DL home">
+        <img src="images/ih0dl.eth.png" alt="ih0dl.eth logo" width="220" height="220" decoding="async" fetchpriority="high">
+      </a>
+    </header>
+
+    <main class="shell section">
+      <section class="router-card">
+        <h1>Foundation Router v2 Signer</h1>
+        <p class="lede compact">Deploy once, configure per collection, then grant minter role on each collection contract.</p>
+
+        <div class="row">
+          <button id="connect-wallet" type="button" class="button button-primary">Connect Wallet</button>
+          <button id="switch-mainnet" type="button" class="button button-secondary">Switch to Mainnet</button>
+          <a href="index.html" class="button button-ghost">Back</a>
+        </div>
+
+        <p id="wallet-line" class="status-line">Wallet: Not connected</p>
+        <p id="status-line" class="status-line" aria-live="polite">Ready</p>
+      </section>
+
+      <section class="router-card">
+        <h2>1) Deploy Router v2</h2>
+        <p class="hint">Paste creation bytecode from Remix for <code>FoundationPublicMintRouterV2.sol</code>.</p>
+
+        <label for="router-bytecode">Router creation bytecode</label>
+        <textarea id="router-bytecode" rows="8" placeholder="0x6080..."></textarea>
+
+        <div class="grid">
+          <div>
+            <label for="router-owner">Router owner</label>
+            <input id="router-owner" type="text" placeholder="0x...">
+          </div>
+          <div>
+            <label for="payout-address">Payout address</label>
+            <input id="payout-address" type="text" placeholder="0x...">
+          </div>
+          <div>
+            <label for="deployed-router-address">Deployed router address</label>
+            <input id="deployed-router-address" type="text" placeholder="0x...">
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="deploy-router" type="button" class="button button-primary">Deploy Router</button>
+        </div>
+
+        <p id="deploy-tx-line" class="status-line"></p>
+      </section>
+
+      <section class="router-card">
+        <h2>2) Configure Collection on Router</h2>
+        <p class="hint">This sets mint price + per-wallet limit inside the router for one collection.</p>
+
+        <div class="grid">
+          <div>
+            <label for="config-router-address">Router address</label>
+            <input id="config-router-address" type="text" placeholder="0x...">
+          </div>
+          <div>
+            <label for="config-collection-address">Collection contract</label>
+            <input id="config-collection-address" type="text" autocomplete="off">
+          </div>
+          <div>
+            <label for="config-mint-price-eth">Mint price (ETH)</label>
+            <input id="config-mint-price-eth" type="text" value="0.05" autocomplete="off">
+          </div>
+          <div>
+            <label for="config-max-per-wallet">Max per wallet (0 = unlimited)</label>
+            <input id="config-max-per-wallet" type="number" value="0" min="0" step="1">
+          </div>
+          <div>
+            <label for="config-enabled">Mint enabled</label>
+            <input id="config-enabled" type="checkbox" checked>
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="configure-collection" type="button" class="button button-primary">Configure Collection</button>
+        </div>
+
+        <p id="config-tx-line" class="status-line"></p>
+      </section>
+
+      <section class="router-card">
+        <h2>3) Grant Router as Minter</h2>
+        <p class="hint">This must be signed by the collection admin wallet.</p>
+
+        <div class="grid">
+          <div>
+            <label for="grant-collection-address">Collection contract</label>
+            <input id="grant-collection-address" type="text" autocomplete="off">
+          </div>
+          <div>
+            <label for="grant-router-address">Router address</label>
+            <input id="grant-router-address" type="text" placeholder="0x...">
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="grant-minter" type="button" class="button button-secondary">Grant Minter</button>
+        </div>
+
+        <p id="grant-tx-line" class="status-line"></p>
+      </section>
+
+      <section class="router-card">
+        <h2>4) Manifest Update</h2>
+        <p class="hint">Set these fields on each mint-enabled collection in <code>data/collections-manifest.json</code>.</p>
+        <pre id="manifest-snippet" class="manifest-snippet">"mintRouterAddress": "",
+"mintRouterMode": "v2",
+"mintRouterCollectionAddress": ""</pre>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><span class="footer-chainmark" aria-hidden="true"><img src="images/ethereumblockchain.png" alt="" width="20" height="20" decoding="async" onerror="this.replaceWith(document.createTextNode('⟠'))"></span> Blockchain 2026</p>
+    </footer>
+
+    <script src="router-admin.js" defer></script>
+  </body>
+</html>

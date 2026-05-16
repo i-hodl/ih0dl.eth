@@ -1,0 +1,215 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap");
+
+body {
+  background-color: #121212;
+  color: #ff0000;
+  font-family: "Workbench";
+  margin: 0;
+  padding: 10px;
+  text-align: center;
+}
+
+#items-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 30px;
+}
+
+.item-card {
+  background-color: #000000;
+  border: 1px solid #a24545;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(255, 0, 51, 0.324);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.item-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(98, 1, 1, 0.5);
+}
+
+.item-card img,
+.item-card video {
+  display: flex;
+  width: 100%;
+  object-fit: cover;
+  height: auto;
+  border-radius: 5px;
+  cursor: pointer;
+  justify-items: center;
+}
+
+.item-card h3,
+.item-card p {
+  margin: 10px 0;
+  padding: 10px;
+  font-size: auto;
+}
+
+.item-card a {
+  display: inline-block;
+  background-color: #0b0c10;
+  color: #dc1919;
+  padding: 10px 15px;
+  text-decoration: none;
+  border-radius: 5px;
+  border: 2px solid #ff0000;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.item-card a:hover {
+  background-color: #ff0000;
+  color: #0b0c10;
+}
+
+.fullscreen-overlay {
+  display: none; /* Keep it hidden until activated */
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  overflow: auto; /* Allows scrolling if the content is larger than the screen */
+  justify-content: center; /* Centers content horizontally */
+  align-items: center; /* Centers content vertically */
+  display: flex; /* Enables flexbox */
+
+  flex-direction: column; /* Stack items vertically */
+  padding: 20px; /* Adds some padding around the edges */
+}
+
+.fullscreen-overlay {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.fullscreen-overlay img,
+.fullscreen-overlay video {
+  max-width: 80%;
+  max-height: 80vh; /* Use viewport height to ensure it's always visible without scrolling */
+  object-fit: cover; /* Ensures the aspect ratio is maintained without cropping */
+}
+
+.close-btn {
+  display: inline-flex;
+  align-self: center;
+  font-size: 30[x];
+  font-weight: bold;
+  color: #ff0000;
+  cursor: pointer;
+}
+.site-header {
+  text-align: center; /* Center-aligns the header content */
+}
+
+.site-logo {
+  max-width: 250px; /* Adjust based on your logo size */
+  height: auto; /* Maintains aspect ratio */
+}
+
+h1 {
+  color: #ff0000; /* Neon accent color for the title */
+  font-family: "Grechen Fuemen", sans-serif; /* Maintains the theme's font style */
+  font-size: 60px;
+}
+
+.workbench-uniquifier {
+  font-family: "Workbench", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "BLED" 0, "SCAN" 1;
+}
+.liu-jian mao cao-regular {
+  font-family: "Liu Jian Mao Cao", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+.grechen-fuemen-regular {
+  font-family: "Grechen Fuemen", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+  #nft-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  .nft {
+    width: 90%;
+    margin-bottom: 20px;
+  }
+}
+.item-card h3 {
+  font-family: "Workbench", sans-serif;
+}
+#info-btn {
+  position: fixed; /* Or place it according to your layout */
+  top: 20px; /* Adjust as necessary */
+  right: 20px; /* Adjust as necessary */
+  padding: 10px 20px;
+  background-color: #121212; /* Match your theme */
+  color:#fe0000;
+  cursor: pointer;
+  z-index: 1000; /* Above other content */
+  border: none;
+}
+
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1001; /* Sit on top */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgb(0, 0, 0); /* Fallback color */
+  background-color: rgba(0, 0, 0, 0.4); /* Black w/ opacity */
+}
+.h1, .modal-content{
+    font-size: xx-large;
+
+}
+.modal-content {
+  background-color: #000000;
+  margin: 15% auto; /* 15% from the top and centered */
+  padding: 20px;
+  border: 1px solid #fe0000;
+  border-radius: 5px;
+  width: 80%; /* Could be more or less, depending on screen size */
+}
+
+.close-btn {
+  float: right;
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+h2 {
+    font-family: 'Courier New', Courier, monospace;
+   font-size: large;
+   color: lightblue;
+}

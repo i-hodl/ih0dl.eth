@@ -1,0 +1,33 @@
+{
+  "id": "bloctopus",
+  "name": "Bloctopus Logos",
+  "chainId": 1,
+  "description": "Public rescue route for the original Bloctopus collection.",
+  "officialRescueStatement": "This rescue route points to the original Bloctopus contract. It does not create a replacement collection.",
+  "collectionContractAddress": "0x3EAdcb2865bd2632e05cC5D8b56EfeF6C01D4c8B",
+  "routerContractAddress": "0xAf4e8AE1273c3C01896B13B89A2A0EDeCA0A2E21",
+  "artistWallet": "REPLACE_WITH_ARTIST_WALLET",
+  "mintPriceWei": "50000000000000000",
+  "maxSupply": 20,
+  "routerSupplyCap": 20,
+  "metadataBaseUri": "ipfs://QmdNgZQQXXgQAi7KvBrksX9LU987K9WePvsm7nGLrioBCp/",
+  "tokenUriPattern": "ipfs://QmdNgZQQXXgQAi7KvBrksX9LU987K9WePvsm7nGLrioBCp/<TOKEN_ID>.json",
+  "externalLinks": [
+    {
+      "label": "Collection Etherscan",
+      "url": "https://etherscan.io/address/0x3EAdcb2865bd2632e05cC5D8b56EfeF6C01D4c8B"
+    },
+    {
+      "label": "Router Etherscan",
+      "url": "https://etherscan.io/address/0xAf4e8AE1273c3C01896B13B89A2A0EDeCA0A2E21"
+    }
+  ],
+  "receipt": {
+    "originalCollectionContract": "0x3EAdcb2865bd2632e05cC5D8b56EfeF6C01D4c8B",
+    "rescueRouterContract": "0xAf4e8AE1273c3C01896B13B89A2A0EDeCA0A2E21",
+    "grantMinterTx": "REPLACE_WITH_TX_HASH",
+    "routerDeploymentTx": "REPLACE_WITH_TX_HASH",
+    "metadataLocation": "ipfs://QmdNgZQQXXgQAi7KvBrksX9LU987K9WePvsm7nGLrioBCp/",
+    "notes": "Only revealed/minted items should appear until additional mints are made."
+  }
+}

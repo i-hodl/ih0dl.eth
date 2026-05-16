@@ -1,0 +1,33 @@
+{
+  "id": "my-collection",
+  "name": "My Collection",
+  "chainId": 1,
+  "description": "Public rescue route for the original My Collection collection.",
+  "officialRescueStatement": "This rescue route points to the original My Collection collection contract.",
+  "collectionContractAddress": "0x1234567890abcdef1234567890abcdef12345678",
+  "routerContractAddress": "REPLACE_WITH_ROUTER_ADDRESS",
+  "artistWallet": "REPLACE_WITH_ARTIST_WALLET",
+  "mintPriceWei": "50000000000000000",
+  "maxSupply": 100,
+  "routerSupplyCap": 100,
+  "metadataBaseUri": "ipfs://QmYourMetadataRoot/",
+  "tokenUriPattern": "ipfs://QmYourMetadataRoot/<TOKEN_ID>.json",
+  "externalLinks": [
+    {
+      "label": "Collection Etherscan",
+      "url": "https://etherscan.io/address/0x1234567890abcdef1234567890abcdef12345678"
+    },
+    {
+      "label": "Metadata Root",
+      "url": "https://ipfs.io/ipfs/QmYourMetadataRoot/"
+    }
+  ],
+  "receipt": {
+    "originalCollectionContract": "0x1234567890abcdef1234567890abcdef12345678",
+    "rescueRouterContract": "REPLACE_WITH_ROUTER_ADDRESS",
+    "grantMinterTx": "REPLACE_WITH_TX_HASH",
+    "routerDeploymentTx": "REPLACE_WITH_TX_HASH",
+    "metadataLocation": "ipfs://QmYourMetadataRoot/",
+    "notes": "Replace router, tx hashes, and artist wallet after deployment and grant."
+  }
+}

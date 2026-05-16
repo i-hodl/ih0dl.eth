@@ -1,0 +1,23 @@
+{
+  "name": "drop-rescue-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Artist-friendly toolkit for rescuing NFT drop mint routes when marketplace pages disappear.",
+  "license": "MIT",
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy:router": "hardhat run scripts/deploy-router.js --network sepolia",
+    "deploy:router:mainnet": "hardhat run scripts/deploy-router.js --network mainnet",
+    "serve:frontend": "http-server frontend -p 4174 -c-1",
+    "new:collection": "node scripts/new-collection.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.0.8",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.10",
+    "http-server": "^14.1.1"
+  },
+  "dependencies": {
+    "ethers": "^6.13.2"
+  }
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>iH0DL | Collections + Links</title>
+    <meta name="description" content="One page for all iH0DL collections and official links.">
+    <meta property="og:title" content="iH0DL | Collections + Links">
+    <meta property="og:description" content="Explore every iH0DL collection and official platform link on one page.">
+    <meta property="og:image" content="images/TheSecondKeyLogo.avif">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#05060a">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="iH0DL | Collections + Links">
+    <meta name="twitter:description" content="One page for collections and official links.">
+    <link rel="icon" href="favicon.ico">
+    <link rel="preload" href="fonts/d6lIkaiiRdih4SpP_SQvzBTu39g.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/d6lNkaiiRdih4SpP9Z8K2TnM0vJmjmU.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="collections-page.css">
+    <script>
+      (() => {
+        const IPNS_FALLBACK_BASE = "https://ipfs.io/ipns/k51qzi5uqu5djzalytdbs8xa3zjjp4v9c8morh69a3kgqjxv7p2oio70tq7po1/";
+        window.__loadIpnsScriptFallback = (fileName) => {
+          if (!fileName || typeof fileName !== "string") return;
+          if (document.querySelector(`script[data-fallback-for="${fileName}"]`)) return;
+          const script = document.createElement("script");
+          script.defer = true;
+          script.src = `${IPNS_FALLBACK_BASE}${fileName}`;
+          script.dataset.fallbackFor = fileName;
+          document.body.appendChild(script);
+        };
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "iH0DL",
+        "sameAs": [
+          "https://twitter.com/ih0dl",
+          "https://www.tiktok.com/@ih0dl_",
+          "https://t.me/i_H0DL"
+        ]
+      }
+    </script>
+  </head>
+  <body id="top" class="landing-collections">
+    <div class="page-glow" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand brand-text" href="index.html" aria-label="iH0DL home">iH0DL.eth</a>
+      <a class="brand brand-mark" href="#top" aria-label="iH0DL home">
+        <img src="images/ih0dl.eth.png" alt="ih0dl.eth logo" width="220" height="220" decoding="async" fetchpriority="high">
+      </a>
+    </header>
+
+    <main>
+      <section class="shell section" id="collections">
+        <div class="section-head">
+          <h2>Collections</h2>
+        </div>
+        <p id="collection-status" class="collection-status" aria-live="polite">Loading collections...</p>
+        <div id="collections-groups"></div>
+      </section>
+
+      <section class="shell section links" id="links">
+        <div class="section-head">
+          <h2 class="links-title">Links</h2>
+        </div>
+        <div class="chip-grid">
+          <a href="router-admin.html">Contract Lab</a>
+          <a href="https://twitter.com/ih0dl" target="_blank" rel="noreferrer">X / Twitter</a>
+          <a href="https://www.tiktok.com/@ih0dl_" target="_blank" rel="noreferrer">TikTok</a>
+          <a href="https://t.me/i_H0DL" target="_blank" rel="noreferrer">Telegram</a>
+          <a href="https://github.com/i-hodl" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://superrare.com/ih0dl" target="_blank" rel="noreferrer">SuperRare</a>
+          <a href="https://opensea.io/ih0dl/created" target="_blank" rel="noreferrer">OpenSea</a>
+          <a href="https://objkt.com/collection/KT1KM38S3Ytwi49pg6Ms2p7YEoepRoYNRsCc" target="_blank" rel="noreferrer">objkt</a>
+          <a href="https://gallery.manifold.xyz/listing?listingId=5683" target="_blank" rel="noreferrer">Manifold</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><span class="footer-chainmark" aria-hidden="true"><img src="images/ethereumblockchain.png" alt="" width="20" height="20" decoding="async" onerror="this.replaceWith(document.createTextNode('⟠'))"></span> Blockchain 2026</p>
+    </footer>
+    <script src="collections-page.js" defer onerror="window.__loadIpnsScriptFallback('collections-page.js')"></script>
+  </body>
+</html>

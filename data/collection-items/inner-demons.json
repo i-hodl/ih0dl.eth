@@ -1,0 +1,35 @@
+{
+  "slug": "inner-demons",
+  "generatedAt": "2026-03-11T22:34:22.445Z",
+  "itemCount": 4,
+  "items": [
+    {
+      "tokenId": 1,
+      "name": "DEPRESSION",
+      "image": "Collections/innerdemons/1.gif",
+      "rawImage": "./1.gif",
+      "externalUrl": "https://og.rarible.com/token/0x21f94f931eaa4baa7652076b21ff6f715bd4d92f:60984159884298809075549763313507366001722712603415697855454772195393173192748"
+    },
+    {
+      "tokenId": 2,
+      "name": "REVENGE",
+      "image": "Collections/innerdemons/2.webp",
+      "rawImage": "./2.webp",
+      "externalUrl": "https://og.rarible.com/token/0x21f94f931eaa4baa7652076b21ff6f715bd4d92f:60984159884298809075549763313507366001722712603415697855454772195393173192752"
+    },
+    {
+      "tokenId": 3,
+      "name": "TIRED",
+      "image": "Collections/innerdemons/3.webp",
+      "rawImage": "./3.webp",
+      "externalUrl": "https://og.rarible.com/token/0x21f94f931eaa4baa7652076b21ff6f715bd4d92f:60984159884298809075549763313507366001722712603415697855454772195393173192758"
+    },
+    {
+      "tokenId": 4,
+      "name": "BLAH",
+      "image": "Collections/innerdemons/4.webp",
+      "rawImage": "./4.webp",
+      "externalUrl": "https://og.rarible.com/token/0x21f94f931eaa4baa7652076b21ff6f715bd4d92f:60984159884298809075549763313507366001722712603415697855454772195393173192757"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NFT | iH0DL</title>
+    <meta name="description" content="Single artwork view with metadata and verified links.">
+    <meta property="og:title" content="NFT | iH0DL">
+    <meta property="og:description" content="Single artwork view with metadata and verified links.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#05060a">
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../collections-page.css">
+    <link rel="stylesheet" href="../collection-item.css">
+    <script>
+      (() => {
+        const IPNS_FALLBACK_BASE = "https://ipfs.io/ipns/k51qzi5uqu5djzalytdbs8xa3zjjp4v9c8morh69a3kgqjxv7p2oio70tq7po1/";
+        window.__loadIpnsScriptFallback = (fileName) => {
+          if (!fileName || typeof fileName !== "string") return;
+          if (document.querySelector(`script[data-fallback-for="${fileName}"]`)) return;
+          const script = document.createElement("script");
+          script.defer = true;
+          script.src = `${IPNS_FALLBACK_BASE}${fileName}`;
+          script.dataset.fallbackFor = fileName;
+          document.body.appendChild(script);
+        };
+      })();
+    </script>
+  </head>
+  <body id="top" class="landing-collections nft-view">
+    <div class="page-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand brand-text" href="../index.html" aria-label="iH0DL home">iH0DL.eth</a>
+      <a class="brand brand-mark" href="../index.html" aria-label="iH0DL home">
+        <img src="../images/ih0dl.eth.png" alt="ih0dl.eth logo" width="220" height="220" decoding="async" fetchpriority="high">
+      </a>
+    </header>
+
+    <main>
+      <section class="shell section item-section">
+        <p id="item-status" class="item-status" aria-live="polite">Loading artwork...</p>
+
+        <article class="item-panel">
+          <div class="item-media-wrap">
+            <img
+              id="item-image"
+              src="../images/loading.gif"
+              alt="Artwork"
+              width="1200"
+              height="1200"
+              fetchpriority="high"
+              decoding="async">
+          </div>
+
+          <div class="item-content">
+            <p id="item-collection" class="platform">Collection</p>
+            <h1 id="item-title">Loading...</h1>
+            <p id="item-token" class="item-token"></p>
+            <p id="item-description" class="item-description"></p>
+            <div id="item-links" class="cta-row"></div>
+          </div>
+        </article>
+
+        <section class="meta-panel">
+          <h2>Metadata</h2>
+          <div id="item-meta-grid" class="item-meta-grid"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><span class="footer-chainmark" aria-hidden="true"><img src="../images/ethereumblockchain.png" alt="" width="20" height="20" decoding="async" onerror="this.replaceWith(document.createTextNode('⟠'))"></span> Blockchain 2026</p>
+    </footer>
+
+    <script src="../collection-item.js" defer onerror="window.__loadIpnsScriptFallback('collection-item.js')"></script>
+  </body>
+</html>
