@@ -1,0 +1,31 @@
+{
+  "id": "bloctopus-beta",
+  "name": "Bloctopus Logos",
+  "sourceCollectionId": "bloctopus",
+  "source": "foundation",
+  "network": "ethereum-mainnet",
+  "contractAddress": "0x3EAdcb2865bd2632e05cC5D8b56EfeF6C01D4c8B",
+  "contractAbiPath": "Collections/Bloctopus/foundation-contract.abi.json",
+  "tokenUriTemplate": "ipfs://QmdNgZQQXXgQAi7KvBrksX9LU987K9WePvsm7nGLrioBCp/<TOKEN ID>.json",
+  "tokenIdRange": {
+    "start": 1,
+    "end": 20
+  },
+  "mintedTokenIds": [1, 2],
+  "mint": {
+    "routerMode": "v2",
+    "routerAddress": "0xd8e9347a15289f71b8559b3052bc8764a068076e",
+    "routerCollectionAddress": "0x3EAdcb2865bd2632e05cC5D8b56EfeF6C01D4c8B",
+    "priceEth": 0.05,
+    "maxPerWallet": 0
+  },
+  "sales": {
+    "countFromMintedSupply": true,
+    "volumeFromMintedSupply": true,
+    "mintPriceEth": 0.05
+  },
+  "links": {
+    "etherscan": "https://etherscan.io/address/0x3EAdcb2865bd2632e05cC5D8b56EfeF6C01D4c8B",
+    "metadata": "https://ipfs.io/ipfs/QmdNgZQQXXgQAi7KvBrksX9LU987K9WePvsm7nGLrioBCp/"
+  }
+}

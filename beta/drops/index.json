@@ -1,0 +1,28 @@
+{
+  "version": "0.1.0-beta",
+  "hidden": true,
+  "updatedAt": "2026-05-17T03:10:00.000Z",
+  "creatorAddresses": {
+    "primary": "0x49E5C693dC0cC586B6e29E2404B17dc0565Ac12B",
+    "secondary": "0x86D3CFB15f9B3c7c74bf039345fba646ad9EB34e"
+  },
+  "claimsImport": {
+    "templatePath": "beta/drops/claims/manifold-claims.template.json",
+    "normalizerPath": "beta/drops/claims/manifold-claim-normalizer.js",
+    "outputDirectory": "beta/drops/generated"
+  },
+  "drops": [
+    {
+      "id": "bloctopus-beta",
+      "sourceCollectionId": "bloctopus",
+      "source": "foundation",
+      "path": "beta/drops/foundation-bloctopus.json"
+    },
+    {
+      "id": "chromacclivity-beta",
+      "sourceCollectionId": "chromacclivity",
+      "source": "foundation",
+      "path": "beta/drops/foundation-chromacclivity.json"
+    }
+  ]
+}

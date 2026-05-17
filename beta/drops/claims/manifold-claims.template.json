@@ -1,0 +1,35 @@
+{
+  "version": "0.1.0-beta",
+  "network": "ethereum-mainnet",
+  "creatorAddresses": {
+    "primary": "0x49E5C693dC0cC586B6e29E2404B17dc0565Ac12B",
+    "secondary": "0x86D3CFB15f9B3c7c74bf039345fba646ad9EB34e"
+  },
+  "claims": [
+    {
+      "id": "replace-with-local-claim-id",
+      "instanceId": "",
+      "claimPageUrl": "",
+      "contractAddress": "",
+      "tokenId": null,
+      "tokenType": "ERC721",
+      "name": "",
+      "description": "",
+      "image": "",
+      "animationUrl": "",
+      "price": {
+        "amount": "0",
+        "currency": "ETH"
+      },
+      "supply": {
+        "total": null,
+        "minted": null
+      },
+      "sales": {
+        "enabled": true,
+        "allowDirectCheckout": true
+      },
+      "status": "draft"
+    }
+  ]
+}

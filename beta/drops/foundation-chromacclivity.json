@@ -1,0 +1,31 @@
+{
+  "id": "chromacclivity-beta",
+  "name": "CHROMACCLIVITY",
+  "sourceCollectionId": "chromacclivity",
+  "source": "foundation",
+  "network": "ethereum-mainnet",
+  "contractAddress": "0x2867856D82CFA066707d09990F7ea230Ffb5C10D",
+  "contractAbiPath": "Collections/Bloctopus/foundation-contract.abi.json",
+  "tokenUriTemplate": "ipfs://QmehqEiE3CGQK2GypYJdcaBssVGkMkGPf7TjTrS9RWCCCY/<TOKEN ID>.json",
+  "tokenIdRange": {
+    "start": 1,
+    "end": 48
+  },
+  "mintedTokenIds": [1, 2],
+  "mint": {
+    "routerMode": "v2",
+    "routerAddress": "0xd8e9347a15289f71b8559b3052bc8764a068076e",
+    "routerCollectionAddress": "0x2867856D82CFA066707d09990F7ea230Ffb5C10D",
+    "priceEth": 0.05,
+    "maxPerWallet": 0
+  },
+  "sales": {
+    "countFromMintedSupply": true,
+    "volumeFromMintedSupply": true,
+    "mintPriceEth": 0.05
+  },
+  "links": {
+    "etherscan": "https://etherscan.io/address/0x2867856D82CFA066707d09990F7ea230Ffb5C10D",
+    "metadata": "https://ipfs.io/ipfs/QmehqEiE3CGQK2GypYJdcaBssVGkMkGPf7TjTrS9RWCCCY/"
+  }
+}

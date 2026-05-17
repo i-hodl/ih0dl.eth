@@ -1,7 +1,18 @@
 (() => {
-  const MANIFEST_URL = "data/collections-manifest.json";
-  const BURNED_TOKENS_URL = "data/burned-tokens.json";
-  const DEFAULT_IMAGE = "images/loading.gif";
+  function resolveSitePath(value) {
+    const raw = typeof value === "string" ? value.trim() : "";
+    if (!raw) return "";
+    if (/^[a-z]+:/i.test(raw) || /^\/\//.test(raw) || raw.startsWith("/")) {
+      return raw;
+    }
+    if (raw.startsWith("../")) return raw;
+    if (raw.startsWith("./")) return `../${raw.slice(2)}`;
+    return `../${raw}`;
+  }
+
+  const MANIFEST_URL = resolveSitePath("data/collections-manifest.json");
+  const BURNED_TOKENS_URL = resolveSitePath("data/burned-tokens.json");
+  const DEFAULT_IMAGE = resolveSitePath("images/loading.gif");
   const IPFS_GATEWAYS = [
     "https://ipfs.io/ipfs/",
     "https://cloudflare-ipfs.com/ipfs/",
@@ -23,6 +34,9 @@
   ];
   const ERC721_OWNER_OF_SELECTOR = "0x6352211e";
   const ERC721_TOKEN_URI_SELECTOR = "0xc87b56dd";
+  const FOUNDATION_LATEST_TOKEN_ID_SELECTOR = "0x8c0e8349";
+  const FOUNDATION_MAX_TOKEN_ID_SELECTOR = "0x91ba317a";
+  const RPC_CALL_TIMEOUT_MS = 6000;
 
   const dom = {
     status: document.getElementById("item-status"),
@@ -173,6 +187,22 @@
     return isEvmAddress(address) ? address : "";
   }
 
+  function decodeAbiUint256Hex(encodedValue) {
+    if (!encodedValue || typeof encodedValue !== "string") return 0;
+    const raw = encodedValue.trim();
+    if (!/^0x[0-9a-fA-F]{64,}$/.test(raw)) return 0;
+    try {
+      const parsed = BigInt(raw);
+      if (parsed <= 0n) return 0;
+      if (parsed > BigInt(Number.MAX_SAFE_INTEGER)) {
+        return Number.MAX_SAFE_INTEGER;
+      }
+      return Number(parsed);
+    } catch {
+      return 0;
+    }
+  }
+
   function normalizeTokenKey(value) {
     if (value === null || value === undefined) return "";
     const raw = String(value).trim();
@@ -255,7 +285,7 @@
       return `${arweaveGateway}${arweavePath}`;
     }
 
-    return trimmed;
+    return resolveSitePath(trimmed);
   }
 
   function normalizeExternalUrl(url) {
@@ -516,9 +546,10 @@
   }
 
   async function fetchJson(url) {
-    const response = await fetch(url, { cache: "no-cache" });
+    const endpoint = resolveSitePath(url);
+    const response = await fetch(endpoint, { cache: "no-cache" });
     if (!response.ok) {
-      throw new Error(`Request failed (${response.status}) for ${url}`);
+      throw new Error(`Request failed (${response.status}) for ${endpoint || url}`);
     }
     return response.json();
   }
@@ -781,7 +812,10 @@
       return configured;
     }
 
-    const onchainProbeIds = getOnchainTokenProbeIds(collection);
+    const latestTokenId = shouldProbeOnchain
+      ? await fetchFoundationLatestTokenIdFromOnchainRpc(contractAddress, collection)
+      : 0;
+    const onchainProbeIds = getOnchainTokenProbeIds(collection, latestTokenId);
     if (shouldProbeOnchain && onchainProbeIds.length) {
       try {
         const ownerChecks = await mapWithConcurrency(onchainProbeIds, 6, async (tokenIdRaw) => {
@@ -843,16 +877,18 @@
     }
   }
 
-  function getOnchainTokenProbeIds(collection) {
+  function getOnchainTokenProbeIds(collection, latestTokenId = 0) {
     const start = Number.parseInt(collection?.tokenIdStart, 10);
     const end = Number.parseInt(collection?.tokenIdEnd, 10);
     if (!Number.isFinite(start) || !Number.isFinite(end)) return [];
     if (start < 0 || end < start) return [];
-    const count = end - start + 1;
+    const cappedEnd = Number.isFinite(latestTokenId) && latestTokenId > 0 ? Math.min(end, latestTokenId) : end;
+    if (cappedEnd < start) return [];
+    const count = cappedEnd - start + 1;
     if (count <= 0 || count > 500) return [];
 
     const tokenIds = [];
-    for (let tokenId = start; tokenId <= end; tokenId += 1) {
+    for (let tokenId = start; tokenId <= cappedEnd; tokenId += 1) {
       tokenIds.push(String(tokenId));
     }
     return normalizeTokenIdList(tokenIds);
@@ -982,11 +1018,17 @@
     };
 
     for (const endpoint of rpcEndpoints) {
+      const controller = typeof AbortController === "function" ? new AbortController() : null;
+      let timeoutId = null;
+      if (controller && typeof window !== "undefined" && typeof window.setTimeout === "function") {
+        timeoutId = window.setTimeout(() => controller.abort(), RPC_CALL_TIMEOUT_MS);
+      }
       try {
         const response = await fetch(endpoint, {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller ? controller.signal : undefined
         });
         if (!response.ok) continue;
         const data = await response.json();
@@ -996,6 +1038,10 @@
         }
       } catch {
         // Try next endpoint.
+      } finally {
+        if (timeoutId !== null && typeof window !== "undefined" && typeof window.clearTimeout === "function") {
+          window.clearTimeout(timeoutId);
+        }
       }
     }
 
@@ -1022,6 +1068,27 @@
       collection
     );
     return decodeAbiStringHex(raw);
+  }
+
+  async function fetchFoundationLatestTokenIdFromOnchainRpc(contractAddress, collection) {
+    if (!contractAddress || !shouldUseFoundationContract(collection)) return 0;
+
+    const latestRaw = await fetchEthCallResultViaRpc(
+      contractAddress,
+      FOUNDATION_LATEST_TOKEN_ID_SELECTOR,
+      collection
+    );
+    const latestTokenId = decodeAbiUint256Hex(latestRaw);
+    if (latestTokenId > 0) {
+      return latestTokenId;
+    }
+
+    const maxRaw = await fetchEthCallResultViaRpc(
+      contractAddress,
+      FOUNDATION_MAX_TOKEN_ID_SELECTOR,
+      collection
+    );
+    return decodeAbiUint256Hex(maxRaw);
   }
 
   async function fetchItemsFromContract(collection, apiConfigValue) {
@@ -1251,12 +1318,15 @@
 
     const apiConfig = apiConfigValue || await fetchApiConfig(collection);
     const etherscanApiKey = apiConfig?.etherscanApiKey || "";
-    if (!etherscanApiKey) return [];
+    const useOnchainTokenUri = shouldUseFoundationContract(collection);
 
     const configuredTokenIds = normalizeTokenIdList(tokenIdsOverride);
-    const tokenIds =
-      configuredTokenIds.length ? configuredTokenIds : await fetchEtherscanTokenIds(contractAddress, etherscanApiKey);
+    let tokenIds = configuredTokenIds.slice();
+    if (!tokenIds.length && etherscanApiKey) {
+      tokenIds = await fetchEtherscanTokenIds(contractAddress, etherscanApiKey);
+    }
     if (!tokenIds.length) return [];
+    if (!etherscanApiKey && !useOnchainTokenUri) return [];
 
     const mapped = await mapWithConcurrency(tokenIds, 6, async (tokenIdRaw) => {
       return fetchItemFromEtherscanProxyToken(collection, tokenIdRaw, apiConfig);
@@ -1279,26 +1349,12 @@
     if (preferredToken && mintedTokenIds.length && !mintedTokenIds.includes(preferredToken)) {
       return [];
     }
+
+    const evmContractAddress = getEvmContractAddress(collection);
     const templateProbeToken = preferredToken || (mintedTokenIds[0] || "");
     const template = await resolveWorkingTokenUriTemplate(collection, templateProbeToken);
     const allowedTemplateTokenIds = mintedTokenIds.length ? mintedTokenIds : getTemplateTokenIds(collection);
 
-    if (template && !shouldCollapseEditions(collection)) {
-      if (preferredToken) {
-        const hasTemplateToken = !allowedTemplateTokenIds.length || allowedTemplateTokenIds.includes(preferredToken);
-        if (hasTemplateToken) {
-          const preferredItem = await fetchItemFromTokenUriTemplate(collection, template, preferredToken);
-          if (preferredItem) {
-            const filteredSingle = finalizeCollectionItems([preferredItem], collection, burnedTokenMap);
-            if (filteredSingle.length) {
-              return filteredSingle;
-            }
-          }
-        }
-      }
-    }
-
-    const evmContractAddress = getEvmContractAddress(collection);
     if (preferredToken && evmContractAddress) {
       try {
         const preferredItem = await fetchItemFromEtherscanProxyToken(collection, preferredToken, apiConfig);
@@ -1317,6 +1373,36 @@
       }
     }
 
+    if (template && !shouldCollapseEditions(collection)) {
+      if (preferredToken) {
+        const hasTemplateToken = !allowedTemplateTokenIds.length || allowedTemplateTokenIds.includes(preferredToken);
+        if (hasTemplateToken) {
+          const preferredItem = await fetchItemFromTokenUriTemplate(collection, template, preferredToken);
+          if (preferredItem) {
+            const filteredSingle = finalizeCollectionItems([preferredItem], collection, burnedTokenMap);
+            if (filteredSingle.length) {
+              return filteredSingle;
+            }
+          }
+        }
+      }
+    }
+
+    if (evmContractAddress) {
+      try {
+        const proxyItems = await fetchItemsFromEtherscanProxy(collection, apiConfig, mintedTokenIds);
+        if (Array.isArray(proxyItems) && proxyItems.length) {
+          return finalizeCollectionItems(
+            filterItemsToAllowedTokenIds(proxyItems, mintedTokenIds),
+            collection,
+            burnedTokenMap
+          );
+        }
+      } catch {
+        // Continue with template and API fallbacks.
+      }
+    }
+
     const templateItems = await fetchItemsFromTokenUriTemplate(collection, template, mintedTokenIds);
     if (Array.isArray(templateItems) && templateItems.length) {
       return finalizeCollectionItems(
@@ -1332,19 +1418,6 @@
         if (Array.isArray(liveItems) && liveItems.length) {
           return finalizeCollectionItems(
             filterItemsToAllowedTokenIds(liveItems, mintedTokenIds),
-            collection,
-            burnedTokenMap
-          );
-        }
-      } catch {
-        // Continue to Etherscan proxy fallback.
-      }
-
-      try {
-        const proxyItems = await fetchItemsFromEtherscanProxy(collection, apiConfig, mintedTokenIds);
-        if (Array.isArray(proxyItems) && proxyItems.length) {
-          return finalizeCollectionItems(
-            filterItemsToAllowedTokenIds(proxyItems, mintedTokenIds),
             collection,
             burnedTokenMap
           );
@@ -1534,7 +1607,13 @@
       fragment.appendChild(createLink(label, url, kind));
     };
 
-    fragment.appendChild(createLink("Back to Gallery", `Collection/?id=${encodeURIComponent(collection.id)}`, "button-secondary"));
+    fragment.appendChild(
+      createLink(
+        "Back to Gallery",
+        resolveSitePath(`Collection/?id=${encodeURIComponent(collection.id)}`),
+        "button-secondary"
+      )
+    );
 
     const contractAddress = getEvmContractAddress(collection);
     const contractAddressForUrl = contractAddress ? contractAddress.toLowerCase() : "";

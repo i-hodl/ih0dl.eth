@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-03-11T22:34:22.428Z",
+  "updatedAt": "2026-05-17T03:10:00.000Z",
   "collections": [
     {
       "id": "the-second-key",
@@ -142,7 +142,7 @@
         1,
         2
       ],
-      "mintRouterAddress": "",
+      "mintRouterAddress": "0xd8e9347a15289f71b8559b3052bc8764a068076e",
       "mintRouterMode": "v2",
       "mintRouterCollectionAddress": "0x3EAdcb2865bd2632e05cC5D8b56EfeF6C01D4c8B",
       "mintPriceEth": 0.05,
@@ -165,6 +165,55 @@
         {
           "label": "Contract Metadata",
           "url": "https://ipfs.io/ipfs/QmdNgZQQXXgQAi7KvBrksX9LU987K9WePvsm7nGLrioBCp/"
+        }
+      ],
+      "itemCount": 2
+    },
+    {
+      "id": "chromacclivity",
+      "name": "CHROMACCLIVITY",
+      "year": "2022",
+      "platform": "Decentralized",
+      "summary": "A dedication to the current status of web3.",
+      "logoUrl": "Collections/Chromacclivity/Logo.png",
+      "folderUrl": "",
+      "contractAddress": "0x2867856D82CFA066707d09990F7ea230Ffb5C10D",
+      "contractAbiPath": "Collections/Bloctopus/foundation-contract.abi.json",
+      "itemsPath": "",
+      "useFoundationContract": true,
+      "rpcEndpoints": [
+        "https://ethereum-rpc.publicnode.com",
+        "https://eth.llamarpc.com",
+        "https://cloudflare-eth.com"
+      ],
+      "tokenUriTemplate": "ipfs://QmehqEiE3CGQK2GypYJdcaBssVGkMkGPf7TjTrS9RWCCCY/<TOKEN ID>.json",
+      "tokenIdStart": 1,
+      "tokenIdEnd": 48,
+      "onlyMintedTokens": true,
+      "mintedTokenIds": [
+        1,
+        2
+      ],
+      "mintRouterAddress": "0xd8e9347a15289f71b8559b3052bc8764a068076e",
+      "mintRouterMode": "v2",
+      "mintRouterCollectionAddress": "0x2867856D82CFA066707d09990F7ea230Ffb5C10D",
+      "mintPriceEth": 0.05,
+      "mintMaxPerWallet": 0,
+      "salesMintPriceEth": 0.05,
+      "salesVolumeFromMintedSupply": true,
+      "salesCountFromMintedSupply": true,
+      "preferItemImage": true,
+      "openInLegacy": false,
+      "apiConfigPath": "Collections/NFP/api.json",
+      "legacyUrl": "",
+      "links": [
+        {
+          "label": "Etherscan",
+          "url": "https://etherscan.io/address/0x2867856D82CFA066707d09990F7ea230Ffb5C10D"
+        },
+        {
+          "label": "Contract Metadata",
+          "url": "https://ipfs.io/ipfs/QmehqEiE3CGQK2GypYJdcaBssVGkMkGPf7TjTrS9RWCCCY/"
         }
       ],
       "itemCount": 2
